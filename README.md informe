@@ -1,0 +1,84 @@
+PRÁCTICA: SISTEMATIZACIÓN Y MÉTODOS ESTADÍSTICOS
+
+1. Descripción del proyecto
+
+El presente trabajo tiene como finalidad explorar si existe una relación entre las horas semanales de práctica con R y el puntaje obtenido en una evaluación de estadística. Para ello, se utilizan datos simulados de 11 estudiantes y se aplica un análisis de correlación de Pearson.
+
+2. Procedencia y descripción de los datos
+
+Los datos utilizados son simulados y fueron proporcionados en la guía de la práctica. El archivo original se encuentra en "datos/practica.csv".
+
+Las variables son:
+
+- id: código que identifica a cada estudiante.
+- horas: cantidad de horas semanales de práctica con R.
+- puntaje: calificación obtenida en la evaluación, sobre 20 puntos.
+
+Se recibieron 11 registros. El estudiante E11 presenta un valor faltante en el puntaje, por lo que se excluye del análisis de correlación. Finalmente, se utilizan 10 registros completos.
+
+3. Estructura del repositorio
+
+- "datos/practica.csv": contiene los datos originales.
+- "analisis.R": contiene el código para realizar el análisis estadístico.
+- "README.md": documento que explica el proyecto y su reproducción.
+- ".gitignore": indica los archivos y carpetas que Git debe ignorar.
+- "resultados/": carpeta que se genera al ejecutar el script y contiene los resultados.
+
+4. Requisitos
+
+Para reproducir el análisis se necesita:
+
+- Tener instalado R.
+- Contar con RStudio.
+- Tener Git instalado y configurado.
+- Descargar o clonar este repositorio desde GitHub.
+
+El análisis utiliza funciones incluidas en R, por lo que no requiere paquetes adicionales.
+
+5. Pasos para reproducir el análisis
+
+1. Clonar o descargar el repositorio desde GitHub.
+2. Abrir el proyecto desde su carpeta raíz en RStudio.
+3. Verificar que el archivo "datos/practica.csv" esté disponible.
+4. Abrir el archivo "analisis.R".
+5. Ejecutar el siguiente comando en la consola:
+
+source("analisis.R")
+
+6. Comprobar que se genere la carpeta "resultados" con los archivos correspondientes.
+
+6. Manejo de datos faltantes
+
+El registro E11 contiene un valor faltante en la variable puntaje. Para evitar errores en el cálculo de la correlación, se consideran únicamente los registros que tienen datos completos en las variables horas y puntaje. El archivo original se conserva sin modificaciones.
+
+7. Resultados e interpretación estadística
+
+De acuerdo con los datos proporcionados, se obtiene una correlación de Pearson aproximada de r = 0.941, con 10 registros completos.
+
+Este resultado indica una relación positiva fuerte entre las horas de práctica con R y el puntaje de evaluación. El valor p aproximado es 0.000051, menor que el nivel de significancia de 0.05. Por ello, se rechaza la hipótesis nula de ausencia de correlación lineal.
+
+Sin embargo, como se trata de una muestra pequeña y de datos simulados, estos resultados no permiten afirmar que practicar más horas sea la causa de obtener una mejor calificación.
+
+Nota: estos son resultados calculados a partir de los datos de la guía. Deben contrastarse con la ejecución del script en RStudio.
+
+8. Respuestas individuales
+
+Autora: Keithy Obregón
+
+Pregunta 1. ¿Qué información permite repetir el análisis con los mismos datos y qué habría que hacer para estudiar la misma pregunta con datos nuevos?
+
+Para repetir el análisis se necesita conservar el archivo original, el código utilizado, la estructura de las carpetas y las instrucciones para ejecutar el proyecto. Si se desea estudiar la misma pregunta con datos nuevos, se tendría que obtener otra base de datos, revisar sus variables y rangos, identificar los valores faltantes y ejecutar nuevamente el análisis.
+
+Pregunta 2. ¿Qué diferencia hay entre un commit y un pull request, y cómo ayuda la revisión a detectar un problema concreto de reproducibilidad?
+
+Un commit es un registro de los cambios realizados en el proyecto, mientras que un pull request es una solicitud para revisar e integrar esos cambios en la rama principal. La revisión permite comprobar si el código y las instrucciones funcionan correctamente. Por ejemplo, puede detectar que el script utiliza una ruta de archivo que solo funciona en una computadora y no en una copia nueva del repositorio.
+
+9. Verificación de reproducibilidad
+
+Esta sección se completará después de ejecutar y comprobar el análisis en RStudio.
+
+- Commit ejecutado y comprobado: pendiente.
+- Número de registros analizados (n): 10.
+- Correlación de Pearson (r): aproximadamente 0.941.
+- Archivos generados: pendiente de verificación.
+- Commit final entregado: pendiente.
