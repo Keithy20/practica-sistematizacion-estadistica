@@ -1,11 +1,11 @@
 datos <- read.csv("datos/practica.csv", na.strings = "NA")
 
-if (!all(c("id", "horas", "puntaje") %in% names(datos))) stop("Faltan columnas requeridas")
-if (anyDuplicated(datos$id)) stop("Hay identificadores duplicados")
+if (!all(c("identificacion", "horas", "puntaje") %in% names(datos))) stop("Faltan columnas requeridas")
+if (anyDuplicated(datos$identificacion)) stop("Hay identificadores duplicados")
 if (any(datos$horas < 0, na.rm = TRUE)) stop("Horas no pueden ser negativas")
 if (any(datos$puntaje < 0 | datos$puntaje > 20, na.rm = TRUE)) stop("Puntajes fuera del rango 0-20")
 
-completos <- datos[complete.cases(datos[, c("horas", "puntaje")]), ]
+datos$identificacion.[complete.cases(datos[, c("horas", "puntaje")]), ]
 cat("Registros recibidos:", nrow(datos), "\n")
 cat("Registros analizados:", nrow(completos), "\n")
 cat("Registro excluido:", paste(datos$id[!complete.cases(datos[, c("horas", "puntaje")])], collapse = ", "), "\n")
